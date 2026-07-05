@@ -1,5 +1,6 @@
 import { useState } from "react";
-
+import logo from "../assets/logo.jpeg";
+import { Link } from "react-router-dom";
 function Register() {
   const [formData, setFormData] = useState({
     username: "",
@@ -68,48 +69,67 @@ function Register() {
   }
 };
 
-  return (
-    <div className="auth-container">
-      <h1>Create Account</h1>
+ return (
+  <div className="auth-container">
+    <div className="login-wrapper">
 
-      <form onSubmit={handleSubmit}>
-       <input
-  type="text"
-  name="username"
-  placeholder="Username (minimum 3 characters)"
-  value={formData.username}
-  onChange={handleChange}
-  minLength="3"
-  pattern="[A-Za-z0-9_]+"
-  required
-/>
+      <div className="logo-container">
+        <img
+          src={logo}
+          alt="Cryptoholic Logo"
+          className="auth-logo"
+        />
+      </div>
 
-<input
-  type="email"
-  name="email"
-  placeholder="Email"
-  value={formData.email}
-  onChange={handleChange}
-  required
-/>
+      <div className="auth-card">
+        <h1>Create Account</h1>
 
-<input
-  type="password"
-  name="password"
-  placeholder="Password (minimum 6 characters)"
-  value={formData.password}
-  onChange={handleChange}
-  minLength="6"
-  required
-/>
-        <button type="submit">Register</button>
-        <p>
-  Already have an account?
-  <a href="/"> Login</a>
+        <form onSubmit={handleSubmit}>
+
+          <input
+            type="text"
+            name="username"
+            placeholder="Username"
+            value={formData.username}
+            onChange={handleChange}
+            minLength={3}
+            required
+          />
+
+          <input
+            type="email"
+            name="email"
+            placeholder="Email"
+            value={formData.email}
+            onChange={handleChange}
+            required
+          />
+
+          <input
+            type="password"
+            name="password"
+            placeholder="Password"
+            value={formData.password}
+            onChange={handleChange}
+            minLength={6}
+            required
+          />
+
+          <button type="submit">
+            Register
+          </button>
+
+        </form>
+
+      <p className="auth-link">
+  Already have an account?{" "}
+  <Link to="/">Login</Link>
 </p>
-      </form>
+      </div>
+
     </div>
-  );
+  </div>
+);
 }
 
 export default Register;

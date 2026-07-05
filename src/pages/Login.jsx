@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
+import logo from "../assets/logo.jpeg";
 
 function Login() {
   const navigate = useNavigate();
@@ -59,40 +60,55 @@ const handleSubmit = async (e) => {
     alert(error.message);
   }
 };
+return (
+  <div className="auth-container">
+    <div className="login-wrapper">
 
-  return (
-    <div className="auth-container">
-      <h1>Login</h1>
+      <div className="logo-container">
+        <img
+          src={logo}
+          alt="Cryptoholic Logo"
+          className="auth-logo"
+        />
+      </div>
 
-      <form onSubmit={handleSubmit}>
-       <input
-  type="email"
-  name="email"
-  placeholder="Enter Email"
-  value={formData.email}
-  onChange={handleChange}
-  required
-/>
+      <div className="auth-card">
+        <h1>Welcome Back</h1>
 
-<input
-  type="password"
-  name="password"
-  placeholder="Enter Password"
-  value={formData.password}
-  onChange={handleChange}
-  minLength="6"
-  required
-/>
+        <form onSubmit={handleSubmit}>
+          <input
+            type="email"
+            name="email"
+            placeholder="Enter Email"
+            value={formData.email}
+            onChange={handleChange}
+            required
+          />
 
-        <button type="submit">Login</button>
-      </form>
+          <input
+            type="password"
+            name="password"
+            placeholder="Enter Password"
+            value={formData.password}
+            onChange={handleChange}
+            minLength={6}
+            required
+          />
 
-      <p>
-        Don't have an account?
-        <a href="/register"> Register</a>
-      </p>
+          <button type="submit">
+            Login
+          </button>
+        </form>
+
+        <p className="auth-link">
+          Don't have an account?{" "}
+          <a href="/register">Register</a>
+        </p>
+      </div>
+
     </div>
-  );
+  </div>
+);
 }
 
 export default Login;

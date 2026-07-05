@@ -1,7 +1,8 @@
 const jwt = require("jsonwebtoken");
-
 module.exports = (req, res, next) => {
   const token = req.header("token");
+
+  console.log("TOKEN RECEIVED:", token);
 
   if (!token) {
     return res.status(401).json({
@@ -12,11 +13,14 @@ module.exports = (req, res, next) => {
   try {
     const payload = jwt.verify(token, "secretkey");
 
-    req.user = payload.id;
+    console.log("PAYLOAD:", payload);
 
+    req.user = payload.id;
     next();
   } catch (err) {
-    res.status(401).json({
+    console.log("JWT ERROR:", err.message);
+
+    return res.status(401).json({
       message: "Invalid Token",
     });
   }

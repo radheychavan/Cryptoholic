@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import "../App.css";
 import SearchBar from "../components/SearchBar";
 import CryptoCard from "../components/CryptoCard";
+import logo from "../assets/logo.jpeg";
 
 function Dashboard() {
   const [coins, setCoins] = useState([]);
@@ -112,8 +113,9 @@ function Dashboard() {
         </div>
       </div>
 
-      <h1>🚀 Crypto Dashboard</h1>
-
+<div className="logo-container">
+  <img src={logo} alt="Cryptoholic Logo" className="logo" />
+</div>
       <div className="controls">
         <SearchBar search={search} setSearch={setSearch} />
 

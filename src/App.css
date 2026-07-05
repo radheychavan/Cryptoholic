@@ -5,7 +5,7 @@
 }
 
 body {
-  background: #0f172a;
+  background: #000011;
   color: white;
   font-family: Arial, sans-serif;
 }
@@ -379,4 +379,74 @@ box-shadow: 0 4px 10px rgba(0, 200, 83, 0.3);
   .portfolio-summary {
     grid-template-columns: 1fr;
   }
+}
+.logo-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 25px 0;
+}
+
+.logo {
+  width: 420px;
+  max-width: 90%;
+  height: auto;
+  object-fit: contain;
+  border-radius: 10px;
+}
+.navbar{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:20px 40px;
+}
+
+.nav-logo{
+  width:220px;
+}
+
+.navbar a{
+  color:white;
+  text-decoration:none;
+  margin-left:25px;
+  font-weight:600;
+}
+.login-wrapper {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 25px;
+  position: relative;
+  z-index: 1;
+}
+
+.logo-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+}
+
+.auth-logo {
+  width: 320px;
+  height: auto;
+  object-fit: contain;
+  display: block;
+}
+
+.auth-card {
+  width: 400px;
+  max-width: 90%;
+  padding: 35px;
+  background: rgba(17, 25, 40, 0.75);
+  backdrop-filter: blur(12px);
+  border-radius: 15px;
+  color: white;
+}
+
+.auth-link {
+  margin-top: 20px;
+  text-align: center;
 }
