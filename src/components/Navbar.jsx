@@ -6,7 +6,7 @@ function Navbar() {
     <nav className="navbar">
       <img src={logo} alt="Cryptoholic" className="nav-logo" />
 
-      <div>
+      <div className="nav-links">
         <Link to="/dashboard">Dashboard</Link>
         <Link to="/portfolio">Portfolio</Link>
         <Link to="/history">History</Link>

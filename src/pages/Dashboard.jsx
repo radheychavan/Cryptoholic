@@ -72,44 +72,40 @@ function Dashboard() {
 
   return (
     <div className="container">
-      <div
-        style={{
-          display: "flex",
-          justifyContent: "space-between",
-          alignItems: "center",
-          marginBottom: "20px",
-        }}
-      >
-        <div>
-          <h2 style={{ color: "red" }}>
+      <div className="dashboard-header">
+        <div className="dashboard-user-info">
+          <h2 className="dashboard-welcome">
             Welcome {user?.username || "Loading..."}
           </h2>
 
-          <h3 style={{ color: "yellow" }}>
+          <h3 className="dashboard-balance">
             RC Balance: {user?.rc_balance || "0"}
           </h3>
         </div>
 
-        <div style={{ display: "flex", gap: "10px" }}>
-         <button
-  className="portfolio-btn"
-  onClick={() => (window.location.href = "/portfolio")}
->
-  Portfolio
-</button>
-<button onClick={() => (window.location.href = "/history")}>
-  Transaction History
-</button>
+        <div className="dashboard-actions">
+          <button
+            className="portfolio-btn"
+            onClick={() => (window.location.href = "/portfolio")}
+          >
+            Portfolio
+          </button>
+          <button
+            className="dashboard-action-btn"
+            onClick={() => (window.location.href = "/history")}
+          >
+            Transaction History
+          </button>
 
           <button
-  className="logout-btn"
-  onClick={() => {
-    localStorage.clear();
-    window.location.href = "/login";
-  }}
->
-  Logout
-</button>
+            className="logout-btn"
+            onClick={() => {
+              localStorage.clear();
+              window.location.href = "/login";
+            }}
+          >
+            Logout
+          </button>
         </div>
       </div>
 
