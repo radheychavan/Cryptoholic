@@ -31,29 +31,36 @@ function Dashboard() {
     }
   };
 
-  const fetchCoins = async () => {
-    try {
-      setLoading(true);
-      setError("");
+const fetchCoins = async () => {
+  try {
+    setLoading(true);
+    setError("");
 
-      const response = await fetch(
-        "https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&order=market_cap_desc&per_page=50&page=1"
-      );
+    const response = await fetch("http://localhost:3000/api/coins");
 
-      if (!response.ok) {
-        throw new Error("Failed to fetch crypto data");
-      }
+    const data = await response.json();
 
-      const data = await response.json();
+    console.log("COINS RESPONSE:", data);
 
-      setCoins(data);
-      setFilteredCoins(data);
-    } catch (err) {
-      setError(err.message);
-    } finally {
-      setLoading(false);
+    if (!response.ok) {
+      throw new Error(data.message || "Failed to fetch crypto data");
     }
-  };
+
+    if (!Array.isArray(data)) {
+      throw new Error("Backend did not return an array.");
+    }
+
+    setCoins(data);
+    setFilteredCoins(data);
+  } catch (err) {
+    console.error(err);
+    setError(err.message);
+    setCoins([]);
+    setFilteredCoins([]);
+  } finally {
+    setLoading(false);
+  }
+};
 
   useEffect(() => {
     fetchCoins();
@@ -69,7 +76,8 @@ function Dashboard() {
 
     setFilteredCoins(result);
   }, [search, coins]);
-
+console.log(filteredCoins);
+console.log(Array.isArray(filteredCoins));
   return (
     <div className="container">
       <div className="dashboard-header">
@@ -126,7 +134,8 @@ function Dashboard() {
 
       {!loading && !error && (
         <div className="grid">
-          {filteredCoins.map((coin) => (
+         {Array.isArray(filteredCoins) &&
+  filteredCoins.map((coin) => (
             <CryptoCard key={coin.id} coin={coin} />
           ))}
         </div>

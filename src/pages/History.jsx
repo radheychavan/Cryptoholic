@@ -39,7 +39,6 @@ function History() {
   return (
     <div className="container">
       <div className="page-header">
-        <h1>📜 Transaction History</h1>
 
         <Link to="/dashboard" className="back-btn">
           Back to Dashboard

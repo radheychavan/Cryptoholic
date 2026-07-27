@@ -121,7 +121,7 @@ function Portfolio() {
           ← Back to Dashboard
         </Link>
 
-        <h1>📊 My Portfolio</h1>
+        <h1><img src="logo.jpeg" alt="" /></h1>
       </div>
 
       {error && <p className="error">{error}</p>}

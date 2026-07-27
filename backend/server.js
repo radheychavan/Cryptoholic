@@ -286,6 +286,81 @@ app.get("/api/portfolio", auth, async (req, res) => {
     });
   }
 });
+app.get("/api/coins", async (req, res) => {
+  let cachedCoins = null;
+let lastFetchTime = 0;
+
+app.get("/api/coins", async (req, res) => {
+  try {
+    const now = Date.now();
+
+    // Return cached data for 60 seconds
+    if (cachedCoins && now - lastFetchTime < 60000) {
+      return res.json(cachedCoins);
+    }
+
+    const response = await fetch(
+      "https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&order=market_cap_desc&per_page=50&page=1"
+    );
+
+    if (!response.ok) {
+      throw new Error(`CoinGecko Error ${response.status}`);
+    }
+
+    const data = await response.json();
+
+    cachedCoins = data;
+    lastFetchTime = now;
+
+    res.json(data);
+  } catch (error) {
+    console.error(error);
+
+    if (cachedCoins) {
+      return res.json(cachedCoins);
+    }
+
+    res.status(500).json({
+      message: "Failed to fetch crypto data",
+    });
+  }
+});
+  try {
+    const response = await fetch(
+      "https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&order=market_cap_desc&per_page=50&page=1"
+    );
+
+    if (!response.ok) {
+      const errorText = await response.text();
+
+      console.error("CoinGecko Error:", response.status, errorText);
+
+      return res.status(response.status).json({
+        message: "CoinGecko API Error",
+      });
+    }
+
+    const data = await response.json();
+
+    console.log("Is Array:", Array.isArray(data));
+
+    if (!Array.isArray(data)) {
+      console.log("Unexpected response:", data);
+
+      return res.status(500).json({
+        message: "CoinGecko did not return an array",
+      });
+    }
+
+    res.json(data);
+  } catch (error) {
+    console.error("Coins Route Error:", error);
+
+    res.status(500).json({
+      message: "Failed to fetch crypto data",
+    });
+  }
+});
 //sell coin route
 app.post("/api/trade/sell", auth, async (req, res) => {
   try {
