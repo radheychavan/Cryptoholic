@@ -184,6 +184,9 @@ app.post("/api/trade/buy", auth, async (req, res) => {
 });
 // portfolio route
 // Portfolio Route with Profit / Loss
+// ===============================
+// PORTFOLIO
+// ===============================
 app.get("/api/portfolio", auth, async (req, res) => {
   try {
     // Get all coins currently owned by this user
@@ -284,6 +287,114 @@ app.get("/api/portfolio", auth, async (req, res) => {
       success: false,
       message: error.message || "Failed to load portfolio",
     });
+  }
+});
+// ===============================
+// COIN CACHE
+// ===============================
+
+const fallbackCoins = [
+  {
+    id: "bitcoin",
+    symbol: "btc",
+    name: "Bitcoin",
+    current_price: 65346,
+    market_cap: 1310792792013,
+    market_cap_rank: 1
+  },
+  {
+    id: "ethereum",
+    symbol: "eth",
+    name: "Ethereum",
+    current_price: 1958.96,
+    market_cap: 236345701282,
+    market_cap_rank: 2
+  },
+  {
+    id: "tether",
+    symbol: "usdt",
+    name: "Tether",
+    current_price: 1,
+    market_cap: 150000000000,
+    market_cap_rank: 3
+  },
+  {
+    id: "binancecoin",
+    symbol: "bnb",
+    name: "BNB",
+    current_price: 600,
+    market_cap: 90000000000,
+    market_cap_rank: 4
+  },
+  {
+    id: "solana",
+    symbol: "sol",
+    name: "Solana",
+    current_price: 150,
+    market_cap: 70000000000,
+    market_cap_rank: 5
+  }
+];
+
+let coinsCache = null;
+let lastCoinsFetch = 0;
+
+const CACHE_TIME = 5 * 60 * 1000;
+
+
+// ===============================
+// GET COINS
+// ===============================
+
+app.get("/api/coins", async (req, res) => {
+  try {
+
+    const now = Date.now();
+
+    // Use cache if available
+    if (coinsCache && now - lastCoinsFetch < CACHE_TIME) {
+      console.log("✅ Returning cached coins");
+      return res.json(coinsCache);
+    }
+
+    console.log("🌐 Fetching coins from CoinGecko...");
+
+    const response = await fetch(
+      "https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&order=market_cap_desc&per_page=50&page=1"
+    );
+
+    if (!response.ok) {
+      throw new Error(`CoinGecko returned ${response.status}`);
+    }
+
+    const data = await response.json();
+
+    if (!Array.isArray(data)) {
+      throw new Error("Invalid CoinGecko response");
+    }
+
+    // Save cache
+    coinsCache = data;
+    lastCoinsFetch = now;
+
+    console.log("✅ Fresh CoinGecko data cached");
+
+    return res.json(data);
+
+  } catch (error) {
+
+    console.error("❌ CoinGecko Error:", error.message);
+
+    // Use previous cached data
+    if (coinsCache) {
+      console.log("⚠️ Using cached data");
+      return res.json(coinsCache);
+    }
+
+    // Use fallback data
+    console.log("⚠️ Using fallback crypto data");
+
+    return res.json(fallbackCoins);
   }
 });
 //sell coin route
@@ -452,6 +563,25 @@ app.get("/api/transactions", auth, async (req, res) => {
     res.status(500).json({
       success: false,
       message: "Failed to fetch transaction history",
+    });
+  }
+});
+app.get("/api/coins", async (req, res) => {
+  try {
+    const response = await fetch(
+      "https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&order=market_cap_desc&per_page=50&page=1"
+    );
+
+    if (!response.ok) {
+      throw new Error(`CoinGecko returned ${response.status}`);
+    }
+
+    const coins = await response.json();
+    res.json(Array.isArray(coins) ? coins : []);
+  } catch (error) {
+    console.error("CoinGecko error:", error.message);
+    res.status(502).json({
+      message: "Unable to fetch cryptocurrency data",
     });
   }
 });
